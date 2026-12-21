@@ -35,12 +35,14 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
+         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv("${SONARQUBE_SERVER}") {
                     sh '''
                         mvn sonar:sonar \
-                          -Dsonar.projectKey=${SONAR_PROJECT_KEY}
+                          -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                          -Dsonar.host.url=${SONAR_HOST_URL} \
+                          -Dsonar.token="${SONAR_AUTH_TOKEN}"
                     '''
                 }
             }
