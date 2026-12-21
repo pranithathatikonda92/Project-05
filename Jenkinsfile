@@ -18,7 +18,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/Vennilavanguvi/HabitApp.git'
+                    url: 'https://github.com/pranithathatikonda92/Project-05.git'
             }
         }
 
