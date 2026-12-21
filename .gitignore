@@ -1,0 +1,20 @@
+# Maven build output
+target/
+
+# SonarQube local data
+.sonar/
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+.env.*
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
