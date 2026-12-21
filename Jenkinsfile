@@ -35,15 +35,27 @@ pipeline {
             }
         }
 
-         stage('SonarQube Analysis') {
+        stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv("${SONARQUBE_SERVER}") {
-                    sh '''
-                        mvn sonar:sonar \
-                          -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
-                          -Dsonar.host.url=${SONAR_HOST_URL} \
-                          -Dsonar.token="${SONAR_AUTH_TOKEN}"
-                    '''
+                    withCredentials([string(
+                        credentialsId: 'sonarqube-token',
+                        variable: 'SONAR_TOKEN'
+                    )]) {
+                        sh '''
+                            if [ -z "$SONAR_TOKEN" ]; then
+                                echo "ERROR: SonarQube token is empty."
+                                exit 1
+                            fi
+
+                            echo "SUCCESS: SonarQube token is available."
+
+                            mvn sonar:sonar \
+                              -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                              -Dsonar.host.url=${SONAR_HOST_URL} \
+                              -Dsonar.token="$SONAR_TOKEN"
+                        '''
+                    }
                 }
             }
         }
