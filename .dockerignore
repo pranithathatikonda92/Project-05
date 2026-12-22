@@ -1,0 +1,12 @@
+.git
+.sonar/
+.idea/
+*.log
+*.tmp
+eksctl
+eksctl_Linux_amd64.tar.gz
+iam_policy.json
+.env
+.env.*
+target/*
+!target/habit-tracker.jar
