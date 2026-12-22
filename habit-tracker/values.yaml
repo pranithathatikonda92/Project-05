@@ -39,14 +39,15 @@ service:
   targetPort: 8080
 
 ingress:
-  enabled: false
+  enabled: true
   className: alb
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/healthcheck-path: /api/habits
+    alb.ingress.kubernetes.io/success-codes: "200-399"
   hosts:
-    - host: habit-tracker.local
+    - host: ""
       paths:
         - path: /
           pathType: Prefix
