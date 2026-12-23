@@ -3,7 +3,7 @@ replicaCount: 2
 image:
   repository: 750026323300.dkr.ecr.ap-south-1.amazonaws.com/habit-tracker
   pullPolicy: Always
-  tag: "12-1ee388b"
+  tag: "14-b824e26"
 
 imagePullSecrets: []
 
